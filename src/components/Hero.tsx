@@ -3,13 +3,20 @@ import { Upload } from 'lucide-react';
 
 interface NavButtonProps {
   label: string;
-  onClick?: () => void;
+  targetId: string;
 }
 
-const NavButton: React.FC<NavButtonProps> = ({ label, onClick }) => {
+const NavButton: React.FC<NavButtonProps> = ({ label, targetId }) => {
+  const handleClick = () => {
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <button
-      onClick={onClick}
+      onClick={handleClick}
       className="bg-transparent border-none cursor-pointer font-sans text-[15px] font-medium uppercase text-wandor-text tracking-[0.04em] transition-opacity hover:opacity-55"
     >
       {label}
@@ -32,8 +39,15 @@ export const Hero: React.FC = () => {
     }
   };
 
+  const scrollToPlanner = () => {
+    const el = document.getElementById('planner');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative min-h-svh w-full overflow-hidden">
+    <section id="hero" className="relative min-h-svh w-full overflow-hidden">
       {/* Background Video (z-0) */}
       <video
         autoPlay
@@ -63,17 +77,26 @@ export const Hero: React.FC = () => {
 
           {/* Center Navigation Links */}
           <div className="absolute left-1/2 -translate-x-1/2 flex gap-8 max-md:hidden">
-            <NavButton label="Discover" />
-            <NavButton label="Pricing" />
-            <NavButton label="FAQs" />
+            <NavButton label="Discover" targetId="discover" />
+            <NavButton label="Pricing" targetId="pricing" />
+            <NavButton label="FAQs" targetId="faqs" />
           </div>
 
           {/* Right Action Group */}
           <div className="flex items-center gap-8">
-            <button className="bg-transparent border-none cursor-pointer font-sans text-[15px] font-semibold uppercase text-[#292929] tracking-[0.04em] transition-opacity hover:opacity-55 max-md:hidden">
+            <button
+              onClick={() => {
+                const el = document.getElementById('pricing');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-transparent border-none cursor-pointer font-sans text-[15px] font-semibold uppercase text-[#292929] tracking-[0.04em] transition-opacity hover:opacity-55 max-md:hidden"
+            >
               Login
             </button>
-            <button className="bg-wandor-dark text-[#fafafa] border-none cursor-pointer font-sans text-[15px] font-medium uppercase tracking-[0.04em] px-5 py-3.5 rounded-full transition-all hover:bg-[#333] active:scale-95">
+            <button
+              onClick={scrollToPlanner}
+              className="bg-wandor-dark text-[#fafafa] border-none cursor-pointer font-sans text-[15px] font-medium uppercase tracking-[0.04em] px-5 py-3.5 rounded-full transition-all hover:bg-[#333] active:scale-95"
+            >
               Plan My Trip
             </button>
           </div>
@@ -114,13 +137,16 @@ export const Hero: React.FC = () => {
             </button>
 
             {selectedFileName && (
-              <span className="absolute left-[74px] top-[146px] font-sans text-xs text-wandor-text/80 truncate max-w-[200px]">
+              <span className="absolute left-[74px] top-[146px] font-sans text-xs text-wandor-text/80 truncate max-w-[200px] font-medium">
                 {selectedFileName}
               </span>
             )}
 
             {/* Plan My Trip CTA Button Inside Card */}
-            <button className="absolute bottom-[21px] right-[21px] w-[156px] h-14 bg-black border-none rounded-[44px] shadow-[0_0_2px_0_rgba(0,0,0,0.05)] cursor-pointer flex items-center justify-center font-sans text-base font-medium text-[#fafafa] uppercase tracking-[0.02em] transition-all hover:bg-[#333] active:scale-95">
+            <button
+              onClick={scrollToPlanner}
+              className="absolute bottom-[21px] right-[21px] w-[156px] h-14 bg-black border-none rounded-[44px] shadow-[0_0_2px_0_rgba(0,0,0,0.05)] cursor-pointer flex items-center justify-center font-sans text-base font-medium text-[#fafafa] uppercase tracking-[0.02em] transition-all hover:bg-[#333] active:scale-95"
+            >
               Plan My Trip
             </button>
           </div>
